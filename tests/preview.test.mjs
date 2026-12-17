@@ -8,7 +8,7 @@ import { packageRoot, loadPackage } from './test-path.mjs'
 const { serve } = await loadPackage('service.mjs')
 const { gateway, skills } = await loadPackage('agents.mjs')
 function temporary(t) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'canvas-v2-'))
+  const home = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'canvas-v2-'))
   t.after(() => fs.rmSync(home, { recursive: true, force: true, maxRetries: 4 }))
   return home
 }
@@ -97,4 +97,11 @@ test('agent bridge validates credentials and cleans up', async (t) => {
   assert((await (await send(secret)).json()).ok)
   stop()
   assert(!fs.existsSync(file))
+})
+test('a redirected skill directory cannot write outside the profile', t => {
+  const home = temporary(t)
+  const target = temporary(t)
+  fs.symlinkSync(target, path.join(home,'.codex'), 'junction')
+  assert.throws(() => skills(home, 'codex','install'), /LINK/)
+  assert.deepEqual(fs.readdirSync(target), [])
 })

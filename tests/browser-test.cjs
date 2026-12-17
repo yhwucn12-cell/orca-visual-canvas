@@ -8,7 +8,7 @@ const load = (name) => import(require('node:url').pathToFileURL(path.join(root, 
 ;(async () => {
   const { serve } = await load('service.mjs')
   const { roots, ompDir } = await load('canvas-core.mjs')
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-shared-')),
+  const home = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'vc-shared-')),
     cwd = path.join(home, 'Demo')
   const dirs = roots(home),
     logs = ompDir(dirs, cwd)

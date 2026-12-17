@@ -28,6 +28,14 @@ export function skills(home, agent, op) {
     fs.readFileSync(receipt, 'utf8') === sha(fs.readFileSync(file))
   if (op === 'install') {
     if (fs.existsSync(file)) throw Error('EXISTS')
+    for (const target of [dir, base(home)]) {
+      let parent = target
+      while (!fs.existsSync(parent)) {
+        if (path.dirname(parent) === parent) throw Error('LINK')
+        parent = path.dirname(parent)
+      }
+      if (!real(parent)) throw Error('LINK')
+    }
     fs.mkdirSync(dir, { recursive: true })
     fs.mkdirSync(base(home), { recursive: true })
     if (!real(dir) || !real(base(home))) throw Error('LINK')
