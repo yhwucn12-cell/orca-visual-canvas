@@ -1,0 +1,41 @@
+name: Windows release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: node --test tests/*.test.mjs
+      - run: npm install --ignore-scripts --prefix "$env:RUNNER_TEMP/tools" playwright-core@1.66.0
+      - run: |
+          $env:NODE_PATH="$env:RUNNER_TEMP/tools/node_modules"
+          node tests/browser-test.cjs
+      - run: ./scripts/release.ps1 "$env:RUNNER_TEMP/package"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: ${{ runner.temp }}/package/*
+  publish:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: package
+      - run: gh release create "$GITHUB_REF_NAME" package/* --verify-tag --title "Visual Canvas $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
