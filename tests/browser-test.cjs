@@ -87,7 +87,7 @@ const load = (name) => import(require('node:url').pathToFileURL(path.join(root, 
     await p.waitForSelector('#cards .katex')
     assert(!await p.isVisible('#agentDialog'))
     await p.locator('#cards iframe').first().waitFor()
-    await p.locator('#cards .visual button').filter({ hasText: '点击启用交互' }).first().click()
+    await p.locator('#cards .visual button[data-action="enable-interaction"]').first().click()
     const guest = p.frameLocator('#cards iframe').first().locator('button')
     await guest.click()
     assert.equal(await guest.textContent(), '42')

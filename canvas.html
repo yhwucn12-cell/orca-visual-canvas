@@ -4592,6 +4592,7 @@
         f.inert = false
         activate.remove()
       })
+      activate.dataset.action = 'enable-interaction'
       bar.append(activate)
       function theme() {
         f.contentWindow?.postMessage(
