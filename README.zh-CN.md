@@ -24,6 +24,6 @@ Windows 本地插件。推荐 Orca Desktop 1.4.304 或兼容版本。已包含�
 
 ## 权限与本地数据
 
-插件以 trusted-worker 在本机账户权限下运行，声明 workspace:read。只安装可信来源。历史检索可覆盖多个项目。复用用户主目录下 .orca-terminal-visuals 的 library.sqlite、收藏、批注与阅读设置。全文索引可在行为设置中清除。旧 0.1 预览插件专用的 .orca-visual-canvas/marks 文件未自动导入。插件不删除原始日志。Agent 桥接信息位于 .orca-visual-canvas/plugin.json，勿分享此文件。
+插件以 trusted-worker 在本机账户权限下运行，声明 workspace:read。只安装可信来源。历史检索可覆盖多个项目。Agent 桥接信息位于 .orca-visual-canvas/plugin.json，勿分享此文件。
 
 卸载前可在 Agent Skills 移除本插件创建且未被手动修改的技能。随后通过 Orca 插件管理器卸载 Visual Canvas。卸载保留用户数据。第三方组件许可文件位于插件内 vendor 下的组件目录。
