@@ -8,7 +8,7 @@ Read terminal conversations in a floating panel or a right split. Keep formulas,
 
 ## Install on Windows
 
-Open a local workspace in Orca Desktop 1.4.304 or later. Remove older local copies of Visual Canvas first to avoid competing background services. Back up your library before switching versions.
+Open a local workspace in Orca Desktop 1.4.304 or later. Back up your library before switching versions.
 
 Find Visual Canvas in the community catalog or run this in PowerShell.
 
