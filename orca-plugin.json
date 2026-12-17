@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 2,
+  "id": "visual-canvas",
+  "cover": {"path":"cover.png","alt":"Visual Canvas with a training objective and a Mermaid diagram"},
+  "name": "Visual Canvas for Orca",
+  "version": "0.3.0",
+  "publisher": "yhwucn12-cell",
+  "license": "MIT",
+  "description": "Local agent history, rich Markdown, math, diagrams and workspace tools in Orca for Windows.",
+  "engines": {
+    "orca": ">=1.4.304"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "contributes": {
+    "commands": [
+      {
+        "id": "canvas.open",
+        "title": "Visual Canvas: Open · 打开悬浮画布",
+        "when": "workspace"
+      },
+      {
+        "id": "canvas.split",
+        "title": "Visual Canvas: Split right · 右侧分屏",
+        "when": "workspace"
+      },
+      {
+        "id": "canvas.diagnose",
+        "title": "Visual Canvas: Diagnostics · 诊断",
+        "when": "global"
+      },
+      {
+        "id": "canvas.stop",
+        "title": "Visual Canvas: Stop · 停止画布",
+        "when": "global"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "visual-canvas",
+        "text": "Canvas",
+        "tooltip": "Visual Canvas · 打开悬浮画布",
+        "command": "canvas.open"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    }
+  ]
+}
